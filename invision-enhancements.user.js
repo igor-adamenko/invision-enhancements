@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         InVision Enhancements
 // @namespace    http://tampermonkey.net/
-// @version      0.4
+// @version      0.4.1
 // @description  Add custom styles, scroll to current item & search for “Browse” section
 // @author       Igor Adamenko <mail@igoradamenko.com>
 // @match        https://projects.invisionapp.com/share/*

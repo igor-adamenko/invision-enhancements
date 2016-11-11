@@ -2,6 +2,8 @@
 
 Some enhancements for UI/UX of InVision
 
+_— [по-русски](README.ru.md)_
+
 ## Features
 
 - autoscroll to the current screen in “Browse” section;

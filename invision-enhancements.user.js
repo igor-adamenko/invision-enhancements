@@ -59,7 +59,6 @@ function initBrowse() {
 
     if (input) {
       input.remove();
-      input = null;
     }
   }
 
@@ -74,6 +73,7 @@ function initInput(browse) {
   if (!items.length) return false;
 
   var list = [];
+  var shiftCounter = 0;
   var body = document.body || document.getElementsByTagName('body')[0];
   var input = document.createElement('input');
   var tools = document.querySelector('div.m-toolbar div.toolbar.highlight-tour .tools');
@@ -123,15 +123,31 @@ function initInput(browse) {
       input.blur();
     }
   });
-  body.addEventListener('keyup', function(e) {
-    if ((e.keyCode == 190 || e.keyCode == 191) && input) {
-      input.focus();
-    }
-  });
+  body.addEventListener('keyup', focusOnInput);
 
   tools.insertBefore(input, tools.children[0]);
 
-  return input;
+  return {
+    remove: function() {
+      input.remove();
+      input = null;
+      body.removeEventListener('keyup', focusOnInput);
+    }
+  };
+
+  function focusOnInput(e) {
+    if (e.keyCode == 16) {
+      shiftCounter++;
+
+      setTimeout(function() {
+        shiftCounter--;
+      }, 200);
+    }
+
+    if (input && ((e.keyCode == 190 || e.keyCode == 191) || (shiftCounter == 2))) {
+      input.focus();
+    }
+  }
 }
 
 function getSimpleString(str) {

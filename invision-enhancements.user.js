@@ -23,19 +23,19 @@ function initBrowse() {
   var interval;
   var observer = new MutationObserver(function(mutations) {
     mutations.forEach(function(mutation) {
-      if (!window.browseOpened && mutation.type == 'childList' && [].find.call(mutation.addedNodes, isBrowseParentNode)) {
+      if (!window.browseOpened && [].find.call(mutation.addedNodes, isBrowseParentNode)) {
         window.browseOpened = true;
         init();
-      } else if (window.browseOpened && mutation.type == 'childList' && [].find.call(mutation.removedNodes, isBrowseParentNode)) {
+      } else if (window.browseOpened && [].find.call(mutation.removedNodes, isBrowseParentNode)) {
         window.browseOpened = false;
         destroy();
       }
-    }); 
+    });
   });
 
   window.browseOpened = false;
 
-  observer.observe(body, {attributes: true, childList: true, characterData: true});
+  observer.observe(body, {childList: true});
 
   function init() {
     interval = setInterval(function() {
@@ -56,7 +56,7 @@ function initBrowse() {
 
   function destroy() {
     clearInterval(interval);
-    
+
     if (input) {
       input.remove();
       input = null;
@@ -72,7 +72,7 @@ function initInput(browse) {
   var items = document.querySelectorAll('div.m-browse div.thumbnail-list div.screenObj');
 
   if (!items.length) return false;
-  
+
   var list = [];
   var body = document.body || document.getElementsByTagName('body')[0];
   var input = document.createElement('input');
@@ -114,8 +114,8 @@ function initInput(browse) {
   input.id = 'screen-search-input';
   input.classList.add('browse-toggle-tool');
   input.placeholder = 'Search';
-  input.addEventListener('keyup', function(e) { 
-    showByName(getSimpleString(input.value)); 
+  input.addEventListener('keyup', function(e) {
+    showByName(getSimpleString(input.value));
   });
   input.addEventListener('keydown', function(e) {
     if (e.keyCode == 27) {

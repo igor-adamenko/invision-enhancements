@@ -11,7 +11,9 @@ _— [по-русски](README.ru.md)_
 - filter field for screens:
   - it ignores symbols like dot, comma, quotes, etc;
   - it's case-insensitive;
-  - it has shortcut — `/`.
+  - it has shortcut — `/` or double `shift`.
+- shortcut for “Browse” section — `ctrl` + `/` or `alt` + `/`;
+- anchors for screens in “Browse” (now it's possible to open screen in new tab by middle click, cmd/ctrl + click or context menu).
   
 ## Installation
 

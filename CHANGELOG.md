@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) 
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.5.0] - 2016-11-15
+### Added
+- Shortcut for filter field — double `Shift`.
+- Shortcut for “Browse” section — `Ctrl` + `/` or `Alt` + `/`.
+- Anchors for screens in “Browse”.
+
+### Removed
+- Excess Mutation Observers from body.
+
 ## [0.4.1] - 2016-11-11
 ### Added
 - README.
@@ -29,6 +38,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - LICENSE.
 
+[0.5.0]: https://github.com/igoradamenko/invision-enhancements/compare/v.0.4.1...v.0.5.0
 [0.4.1]: https://github.com/igoradamenko/invision-enhancements/compare/v.0.4.0...v.0.4.1
 [0.4.0]: https://github.com/igoradamenko/invision-enhancements/compare/v.0.3.0...v.0.4.0
 [0.3.0]: https://github.com/igoradamenko/invision-enhancements/compare/v.0.2.0...v.0.3.0

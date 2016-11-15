@@ -37,6 +37,8 @@ function initBrowse() {
 
   observer.observe(body, {childList: true});
 
+  body.addEventListener('keyup', browseButton);
+
   function init() {
     interval = setInterval(function() {
       var selectedItem = document.querySelector('div.m-browse div.thumbnail-list div.screenObj a.item.selected');
@@ -64,6 +66,12 @@ function initBrowse() {
 
   function isBrowseParentNode(node) {
     return node.children && node.children.length && node.children[0].classList.contains('m-browse');
+  }
+
+  function browseButton(e) {
+    if ((e.keyCode == 190 || e.keyCode == 191) && (e.altKey || e.ctrlKey)) {
+      body.querySelector('.browse-toggle-tool a').click();
+    }
   }
 }
 

@@ -52,6 +52,8 @@ function initBrowse() {
         browse.classList.add('m-browse-loaded');
 
         input = initInput(browse);
+
+        addHrefs();
       }
     }, 300);
   }
@@ -72,6 +74,21 @@ function initBrowse() {
     if ((e.keyCode == 190 || e.keyCode == 191) && (e.altKey || e.ctrlKey)) {
       body.querySelector('.browse-toggle-tool a').click();
     }
+  }
+
+  function addHrefs() {
+    var items = body.querySelectorAll('div.m-browse div.thumbnail-list div.screenObj a.item');
+    var originUrl = location.origin + location.pathname;
+    var clickHandler = function(e) {
+      if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) {
+        e.stopPropagation();
+      }
+    };
+
+    [].forEach.call(items, function(item) {
+      item.href = originUrl + '#/screens/' + angular.element(item).scope().$parent.displayItem.id;
+      item.addEventListener('click', clickHandler, true);
+    });
   }
 }
 

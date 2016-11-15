@@ -18,7 +18,7 @@ _— [по-русски](README.ru.md)_
 1. You need browser extension for userscripts, install one of these:
   - [Greasemonkey][1] for Firefox;
   - [Tampermonkey][2] for Chrome, Opera and other Chromium-based browsers;
-  - [NinjaKit][3] or [Tampermonkey][4] for Safari (read more about Safari installation [below](#faq));
+  - [Tampermonkey][4] or [NinjaKit][3] for Safari (read more about Safari installation [below](#faq));
 2. Click on [this link][5] and agree the installation (if your choice is NinjaKit, reload this page at first).
 
 ## FAQ

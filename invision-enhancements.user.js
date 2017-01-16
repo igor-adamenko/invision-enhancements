@@ -93,47 +93,73 @@ function initBrowse() {
 }
 
 function initInput(browse) {
-  var items = document.querySelectorAll('div.m-browse div.thumbnail-list div.screenObj');
+  var items = document.querySelectorAll('.m-browse .thumbnail-list > .screenObj, .m-browse .thumbnail-list > .divider');
 
   if (!items.length) return false;
 
-  var list = [];
+  var list = {};
   var shiftCounter = 0;
   var body = document.body || document.getElementsByTagName('body')[0];
   var input = document.createElement('input');
   var tools = document.querySelector('div.m-toolbar div.toolbar.highlight-tour .tools');
   var showByName = function(str) {
     if (!str.length) {
-      [].forEach.call(list, function(item) {
-        item.node.style.display = 'block';
-      });
+      for (var key in list) {
+        list[key].node.style.display = 'block';
+        [].forEach.call(list[key].els, function(item) {
+          item.node.style.display = 'block';
+        });
+      }
 
       browse.classList.remove('m-browse-filtered');
     } else {
-      var found = list.filter(function(item) {
-        return item.name.indexOf(str) > -1;
-      });
+      var found = [];
+      for (var key in list) {
+        found = found.concat(list[key].els.filter(function(item) {
+          return item.name.indexOf(str) > -1;
+        }));
+      }
 
       browse.classList.add('m-browse-filtered');
 
-      [].forEach.call(list, function(item) {
-        if (found.find(function(el) { return el.node == item.node; })) {
-          item.node.style.display = 'block';
+      for (var key in list) {
+        var visibleCount = 0;
+        [].forEach.call(list[key].els, function(item) {
+          if (found.find(function(el) { return el.node == item.node; })) {
+            item.node.style.display = 'block';
+            visibleCount++;
+          } else {
+            item.node.style.display = 'none';
+          }
+        });
+
+        if (!visibleCount) {
+          list[key].node.style.display = 'none';
         } else {
-          item.node.style.display = 'none';
+          list[key].node.style.display = 'block';
         }
-      });
+      }
     }
   };
 
+  var dividerName;
   [].forEach.call(items, function(item) {
-    var nameNode = item.querySelector('.name');
+    if (item.className === 'divider') {
+      var titleNode = item.querySelector('.title');
 
-    list.push({
-      node: item,
-      nameNode: nameNode,
-      name: getSimpleString(nameNode.textContent)
-    });
+      if (!titleNode) return; // for fake & empty dividers
+
+      dividerName = titleNode.textContent;
+      list[dividerName] = { node: item, els: [] };
+    } else if (item.className === 'screenObj') {
+      var nameNode = item.querySelector('.name');
+
+      list[dividerName].els.push({
+        node: item,
+        nameNode: nameNode,
+        name: getSimpleString(nameNode.textContent)
+      });
+    }
   });
 
   input.id = 'screen-search-input';
@@ -181,7 +207,6 @@ function getSimpleString(str) {
 
 function addStyle(css) {
   var head = document.head || document.getElementsByTagName('head')[0];
-
   if (!head) return;
 
   var style = document.createElement('style');
@@ -191,7 +216,7 @@ function addStyle(css) {
 }
 
 function getMultilineString(fn) {
-  // i'm not an asshole, that's only because your js sucks
+  // i'm not an asshole, that's only because js sucks
   return fn.toString()
     .replace(/^[^\/]+\/\*!?/, '')
     .replace(/\*\/[^\/]+$/, '');
@@ -205,10 +230,6 @@ function initCSS() {
 
     div.m-browse-loaded {
       visibility: visible;
-    }
-
-    div.m-browse.m-browse-filtered div.thumbnail-list .divider {
-      display: none;
     }
 
     div.m-browse div.thumbnail-list div.screenObj {

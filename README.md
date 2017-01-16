@@ -13,7 +13,8 @@ _— [по-русски](README.ru.md)_
   - it's case-insensitive;
   - it has shortcut — `/` or double `shift`.
 - shortcut for “Browse” section — `ctrl` + `/` or `alt` + `/`;
-- anchors for screens in “Browse” (now it's possible to open screen in new tab by middle click, cmd/ctrl + click or context menu).
+- anchors for screens in “Browse” (now it's possible to open screen in new tab by middle click, cmd/ctrl + click or context menu);
+- sidebar with content of “Browse” section (it shows after first “Browse” loading, and hides after refresh).
   
 ## Installation
 

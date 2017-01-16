@@ -3,7 +3,7 @@
 // @namespace    http://tampermonkey.net/
 // @version      0.5.0
 // @description  Add custom styles, scroll to current item & search for “Browse” section
-// @author       Igor Adamenko <mail@igoradamenko.com>
+// @author       Igor Adamenko <mail@igoradamenko.com> (http://igoradamenko.com)
 // @match        https://projects.invisionapp.com/share/*
 // @include      https://projects.invisionapp.com/share/*
 // @grant        none

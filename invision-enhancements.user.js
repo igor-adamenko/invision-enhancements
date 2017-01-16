@@ -19,7 +19,7 @@
 function initBrowse() {
   var body = document.body || document.getElementsByTagName('body')[0];
   var offsetTop = 30;
-  var input;
+  var controls;
   var interval;
   var observer = new MutationObserver(function(mutations) {
     mutations.forEach(function(mutation) {
@@ -51,9 +51,9 @@ function initBrowse() {
         browse.scrollTop = selectedItem.getBoundingClientRect().top - offsetTop;
         browse.classList.add('m-browse-loaded');
 
-        input = initInput(browse);
-
         addHrefs();
+
+        controls = initControls(browse);
       }
     }, 300);
   }
@@ -61,8 +61,8 @@ function initBrowse() {
   function destroy() {
     clearInterval(interval);
 
-    if (input) {
-      input.remove();
+    if (controls) {
+      controls.remove();
     }
   }
 
@@ -92,7 +92,7 @@ function initBrowse() {
   }
 }
 
-function initInput(browse) {
+function initControls(browse) {
   var items = document.querySelectorAll('.m-browse .thumbnail-list > .screenObj, .m-browse .thumbnail-list > .divider');
 
   if (!items.length) return false;
@@ -178,6 +178,8 @@ function initInput(browse) {
 
   tools.insertBefore(input, tools.children[0]);
 
+  if (!document.getElementById('sidebar')) initSidebar();
+
   return {
     remove: function() {
       input.remove();
@@ -197,6 +199,101 @@ function initInput(browse) {
 
     if (input && ((e.keyCode == 190 || e.keyCode == 191) || (shiftCounter == 2))) {
       input.focus();
+    }
+  }
+
+  function initSidebar() {
+    var body = document.body || document.getElementsByTagName('body')[0];
+    var sidebar = document.createElement('div');
+
+    var isLocalStorageAvailable = (function() {
+      try {
+        localStorage.setItem('test', 'test');
+        localStorage.removeItem('test');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    var content = generateContent();
+    var preContent = '<div class="sidebar-toggler"></div>' +
+      '<div class="buttons">' +
+        '<button class="expand-button" type="button">Expand all</button>' +
+        '<button class="collapse-button" type="button">Collapse all</button>' +
+      '</div>';
+
+    sidebar.id = 'sidebar';
+    sidebar.innerHTML = preContent + '<div class="sidebar-content">' + content + '</div>';
+    body.appendChild(sidebar);
+
+    if (isLocalStorageAvailable) {
+      var sidebarState = localStorage.getItem('sidebarState');
+
+      if (sidebarState !== 'false') {
+        sidebar.classList.add('opened');
+      }
+    }
+
+    initListeners();
+
+    function generateContent() {
+      var content = '';
+      var startTag = '<details open>';
+
+      if (isLocalStorageAvailable) {
+        if (localStorage.getItem('sidebarItemsOpened') === 'false') {
+          startTag = '<details>';
+        }
+      }
+
+      for (var key in list) {
+        content += startTag;
+        content += '<summary>' + list[key].node.querySelector('.title').innerText + '</summary>';
+        content += '<ul>';
+
+        [].forEach.call(list[key].els, function(item) {
+          var href = item.node.querySelector('.item').href;
+          var title = item.nameNode.innerText;
+
+          content += '<li><a href="' + href + '" title="' + title + '">' + title + '</a></li>';
+        });
+
+        content += '</ul></details>';
+      }
+
+      return content;
+    }
+
+    function initListeners() {
+      var sidebarToggler = document.querySelector('#sidebar .sidebar-toggler');
+      var expandButton = document.querySelector('#sidebar .expand-button');
+      var collapseButton = document.querySelector('#sidebar .collapse-button');
+      var details = document.querySelectorAll('#sidebar details');
+
+      sidebarToggler.addEventListener('click', function() {
+        sidebar.classList.toggle('opened');
+
+        if (isLocalStorageAvailable) {
+          localStorage.setItem('sidebarState', sidebar.classList.contains('opened'));
+        }
+      });
+
+      expandButton.addEventListener('click', function() {
+        [].forEach.call(details, function(item) { item.open = true; });
+
+        if (isLocalStorageAvailable) {
+          localStorage.setItem('sidebarItemsOpened', true);
+        }
+      });
+
+      collapseButton.addEventListener('click', function() {
+        [].forEach.call(details, function(item) { item.open = false; });
+
+        if (isLocalStorageAvailable) {
+          localStorage.setItem('sidebarItemsOpened', true);
+        }
+      });
     }
   }
 }
@@ -276,6 +373,127 @@ function initCSS() {
     #screen-search-input:focus {
       opacity: 1;
       border-color: #555;
+    }
+
+    #sidebar {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      transform: translateX(-320px);
+      width: 300px;
+      padding: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      background: rgba(22, 24, 29, .9);
+      transition: transform 250ms ease-out;
+    }
+
+    #sidebar.opened {
+      transform: translateX(0);
+    }
+
+    #sidebar .sidebar-toggler {
+      position: absolute;
+      right: -40px;
+      width: 40px;
+      height: 35px;
+      background: rgba(22, 24, 29, .9);
+      cursor: pointer;
+    }
+
+    #sidebar .sidebar-toggler::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 5px;
+      width: 30px;
+      height: 3px;
+      background: white;
+      box-shadow: 0 8px 0 0 #fff, 0 16px 0 0 #fff;
+    }
+
+    #sidebar .sidebar-content {
+      height: 100%;
+      overflow: auto;
+    }
+
+    #sidebar .buttons {
+      margin-bottom: 10px;
+    }
+
+    #sidebar button {
+      display: inline-block;
+      outline: none;
+      margin-right: 5px;
+      font-size: 14px;
+      border: 1px solid #555;
+      background: none;
+      color: #f4f4f4;
+    }
+
+    #sidebar button:hover {
+      background: #333;
+      color: #fff;
+    }
+
+    #sidebar details + details {
+      margin-top: 12px;
+    }
+
+    #sidebar details ul {
+      list-style: none;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    #sidebar details li {
+      position: relative;
+    }
+
+    #sidebar details li + li {
+      margin-top: 3px;
+    }
+
+    #sidebar details li::before {
+      content: '−';
+      position: absolute;
+      left: -1em;
+    }
+
+    #sidebar summary {
+      outline: none;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: color 250ms ease-out;
+    }
+
+    #sidebar summary:hover {
+      color: #fff;
+      transition: color 0s;
+    }
+
+    #sidebar summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #sidebar summary::before {
+      content: '+ ';
+    }
+
+    #sidebar details[open] summary::before {
+      content: '− ';
+    }
+
+    #sidebar details a {
+      text-decoration: none;
+      transition: color 250ms ease-out;
+    }
+
+    #sidebar details a:hover {
+      color: #bbfb93;
+      transition: color 0s;
     }
   */}));
 }

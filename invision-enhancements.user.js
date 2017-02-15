@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         InVision Enhancements
 // @namespace    http://tampermonkey.net/
-// @version      0.6.0
+// @version      0.6.1
 // @description  It adds custom styles, scroll to current item, search for “Browse” section and sidebar with screens list
 // @author       Igor Adamenko <mail@igoradamenko.com> (http://igoradamenko.com)
 // @match        https://projects.invisionapp.com/share/*

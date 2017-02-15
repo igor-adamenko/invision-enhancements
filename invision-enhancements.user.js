@@ -415,7 +415,9 @@ function initCSS() {
     }
 
     #sidebar .sidebar-content {
+      box-sizing: border-box;
       height: 100%;
+      padding-bottom: 40px;
       overflow: auto;
     }
 

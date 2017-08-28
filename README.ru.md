@@ -1,5 +1,7 @@
 # InVision Enhancements
 
+[<img src="https://igoradamenko.com/funbox/gitbadge.svg" width="235" align="right">](http://funbox.ru/pages/vacancy.html)
+
 Небольшой набор улучшений для интерфейса InVision
 
 _— [in English](README.md)_

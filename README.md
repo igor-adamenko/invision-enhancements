@@ -1,6 +1,6 @@
 # InVision Enhancements
 
-[<img src="https://igoradamenko.com/funbox/gitbadge.svg" width="235" align="right">](http://funbox.ru/pages/vacancy.html)
+[<img src="https://igoradamenko.com/funbox/gitbadge.svg" width="235" align="right">](http://funbox.ru/vacancies)
 
 Some enhancements for UI/UX of InVision
 
